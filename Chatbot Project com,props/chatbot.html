@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Chatbot</title>
+</head>
+
+<body>
+
+  <!-- React will render everything inside this div -->
+  <div class="js-container"></div>
+
+  <!-- React Library -->
+  <script src="https://unpkg.com/supersimpledev/react.js"></script>
+
+  <!-- ReactDOM is used to display React components in the browser -->
+  <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+
+  <!-- Babel allows us to write JSX directly in the browser -->
+  <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+
+  <script type="text/babel">
+
+    // ============================
+    // Chat Input Component
+    // ============================
+    // This component displays:
+    // 1. Input box
+    // 2. Send button
+    function ChatInput() {
+      return (
+        <>
+          <input
+            placeholder="Send a message to chatbot"
+            size="30"
+          />
+
+          <button>Send</button>
+        </>
+      );
+    }
+
+
+    // ============================
+    // Chat Message Component
+    // ============================
+    // Props:
+    // message -> Text to display
+    // sender  -> "user" or "robot"
+    function ChatMessage({ message, sender }) {
+
+      return (
+        <div>
+
+          {/* 
+            Guard Operator (&&)
+
+            If sender === "robot"
+            then show robot image.
+
+            If false,
+            React renders nothing.
+          */}
+          {sender === "robot" &&
+            <img
+              src="./imgs/robot.png"
+              alt="Robot"
+              width="50"
+            />
+          }
+
+          {/* Display the message */}
+          {message}
+
+          {/*
+            If sender === "user"
+            then display user image.
+          */}
+          {sender === "user" &&
+            <img
+              src="./imgs/user.png"
+              alt="User"
+              width="50"
+            />
+          }
+
+        </div>
+      );
+    }
+
+
+    // ============================
+    // Main App
+    // ============================
+    // Here we use our components.
+    const app = (
+      <div>
+
+        {/* Input Section */}
+        <ChatInput />
+
+        {/* User Message */}
+        <ChatMessage
+          message="Hello chatbot"
+          sender="user"
+        />
+
+        {/* Robot Reply */}
+        <ChatMessage
+          message="Hello! How can I help you?"
+          sender="robot"
+        />
+
+        {/* User Message */}
+        <ChatMessage
+          message="Can you get today's date?"
+          sender="user"
+        />
+
+        {/* Robot Reply */}
+        <ChatMessage
+          message="Today is September 27."
+          sender="robot"
+        />
+
+      </div>
+    );
+
+
+    // ============================
+    // Render React App
+    // ============================
+
+    // Find the HTML container
+    const container = document.querySelector(".js-container");
+
+    // Render the React application inside it
+    ReactDOM.createRoot(container).render(app);
+
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,166 @@
+React Fundamentals – Short Notes
+1. React
+React is an external JavaScript library used to build user interfaces (UI).
+It lets us create reusable components and update the webpage efficiently.
+2. Why do we load React from a CDN?
+<script src="https://unpkg.com/supersimpledev/react.js"></script>
+React is not built into the browser.
+We load it from an external source (CDN) so we can use its features.
+3. Why are there 2 React Libraries?
+<script src="https://unpkg.com/supersimpledev/react.js"></script>
+
+<script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+React
+Creates components.
+Handles state and JSX.
+Contains React's core features.
+ReactDOM
+Displays React components in the browser.
+Connects React with the HTML page (DOM).
+
+Remember:
+
+React + ReactDOM → Web Applications
+React + React Native → Mobile Applications
+4. DOM (Document Object Model)
+The DOM is a tree-like representation of an HTML document created by the browser.
+JavaScript uses the DOM to:
+Access elements
+Modify elements
+Add elements
+Remove elements
+Update content without reloading the page
+5. document.querySelector()
+
+Selects the first HTML element that matches a CSS selector.
+
+Example:
+
+const container = document.querySelector(".js-container");
+
+Here,
+
+<div class="js-container"></div>
+
+is selected and stored in the variable container.
+
+6. ReactDOM.createRoot()
+
+Creates a React root inside the selected HTML element.
+
+const root = ReactDOM.createRoot(container);
+7. .render()
+
+Displays React content inside the selected HTML element.
+
+root.render(<h1>Hello</h1>);
+
+render = display something on the webpage
+
+8. How React Starts
+HTML
+
+<div class="js-container"></div>
+
+        │
+        ▼
+
+document.querySelector()
+
+        │
+        ▼
+
+container variable
+
+        │
+        ▼
+
+ReactDOM.createRoot(container)
+
+        │
+        ▼
+
+.render(<App />)
+
+        │
+        ▼
+
+Browser
+9. Babel
+<script src="https://unpkg.com/supersimpledev/babel.js"></script>
+Babel converts JSX into normal JavaScript.
+Browsers cannot understand JSX directly.
+10. JSX (JavaScript XML)
+
+JSX lets us write HTML inside JavaScript.
+
+Example:
+
+const app = (
+  <h1>Hello React</h1>
+);
+
+Without JSX:
+
+React.createElement("h1", null, "Hello React");
+11. div
+
+A <div> is a container used to group other HTML elements.
+
+Example:
+
+<div>
+  <h1>Hello</h1>
+  <p>Welcome</p>
+</div>
+12. Multiple Elements in React
+
+React components must return one parent element.
+
+✅ Using <div>
+
+return (
+  <div>
+    <h1>Hello</h1>
+    <p>Welcome</p>
+  </div>
+);
+
+✅ Using Fragment
+
+return (
+  <>
+    <h1>Hello</h1>
+    <p>Welcome</p>
+  </>
+);
+
+
+Interview Summary
+React → JavaScript library for building user interfaces.
+ReactDOM → Renders React components into the browser.
+DOM → Tree structure of an HTML document.
+document → Represents the entire webpage.
+querySelector() → Selects the first matching HTML element.
+createRoot() → Creates a React root inside an HTML element.
+render() → Displays React content in the browser.
+Babel → Converts JSX into JavaScript.
+JSX → JavaScript syntax that allows writing HTML inside JavaScript.
+<div> → Container used to group multiple elements.
+Fragment (<>...</>) → Groups elements without adding an extra HTML element.
+React Initialization Flow
+Load React
+      ↓
+Load ReactDOM
+      ↓
+Load Babel (for JSX)
+      ↓
+Select HTML element
+      ↓
+Create React Root
+      ↓
+Render React Component
+      ↓
+Display UI in Browser
+
+This is the complete foundation of how a React application starts and renders content.

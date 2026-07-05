@@ -1,0 +1,105 @@
+React Short Notes
+
+1. Components
+A component is a reusable piece of the UI.
+Created using a JavaScript function.
+Component names must start with a capital letter (PascalCase).
+function ChatInput() {
+  return <input />;
+}
+
+2. PascalCase
+Every word starts with a capital letter.
+
+Example:
+
+ChatInput
+UserProfile
+ShoppingCart
+
+3. Self-Closing Elements
+Elements that don't need a closing tag.
+<input />
+<img />
+<br />
+<hr />
+
+4. Component Syntax
+
+Use components like HTML tags.
+
+<ChatInput />
+
+Instead of:
+
+ChatInput()
+
+5. Fragment (<> </>)
+Groups multiple elements without creating an extra <div>.
+<>
+  <input />
+  <button>Send</button>
+</>
+
+6. size Attribute
+Controls how many characters are visible in an <input>.
+<input size="30" />
+
+7. Reusable Components
+Write once, use multiple times.
+<ChatMessage />
+<ChatMessage />
+<ChatMessage />
+
+8. Props
+Props (Properties) pass data from a parent to a child component.
+Similar to function parameters.
+<ChatMessage message="Hello" sender="user" />
+
+Receive props:
+
+function ChatMessage(props) {
+}
+
+9. Destructuring
+
+Extract values from objects or arrays into variables.
+
+Instead of:
+
+const message = props.message;
+const sender = props.sender;
+
+Use:
+
+const { message, sender } = props;
+
+or
+
+function ChatMessage({ message, sender }) {
+}
+
+10. Guard Operator (&&)
+
+Used for conditional rendering.
+
+condition && <Component />
+
+Example:
+
+sender === "robot" && <img src="robot.png" />
+
+Equivalent to:
+
+if (sender === "robot") {
+  // Show image
+}
+
+
+Quick Interview Definitions
+Component: A reusable piece of UI.
+PascalCase: Every word starts with a capital letter.
+Props: Data passed from parent to child components.
+Destructuring: Extract values from objects or arrays into variables.
+Fragment: Groups elements without adding an extra HTML element.
+Guard Operator (&&): Conditionally renders or executes code when the left side is truthy.
